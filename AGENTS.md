@@ -26,6 +26,7 @@ npm audit
 ## Security rules
 
 - Fix Dependabot, code scanning and secret scanning alerts first. Keep `npm audit` clean.
+- Weekly Dependabot PRs cover minor and patch updates only. Do major upgrades deliberately, with a build and preview check.
 - Keep the security headers in `vercel.json`. When adding a third party script, frame or endpoint, allow only what it needs in the Content Security Policy.
 - Never commit secrets. This repository is public. Environment variables live in Vercel.
 - Keep GitHub Actions permissions at least privilege.
