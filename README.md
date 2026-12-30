@@ -7,7 +7,7 @@ Site pessoal e profissional de Luiz Macedo — hub institucional e comercial par
 - **Framework**: [Next.js 16](https://nextjs.org/) com App Router
 - **Linguagem**: TypeScript
 - **Estilos**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Deploy**: [Azure Static Web Apps](https://azure.microsoft.com/products/app-service/static)
+- **Deploy**: [Vercel](https://vercel.com/)
 - **Analytics**: Google Analytics 4
 - **Formulários**: [Tally](https://tally.so/) (embed/links)
 
@@ -91,69 +91,13 @@ npm run build
 
 O build gera arquivos estáticos em `out/` (configurado com `output: 'export'`).
 
-## Deploy — Azure Static Web Apps
+## Deploy (Vercel)
 
-O projeto está configurado para deploy no Azure Static Web Apps com output estático.
-
-### Via Azure CLI
-
-```bash
-# Instalar Azure SWA CLI (se necessário)
-npm install -g @azure/static-web-apps-cli
-
-# Build
-npm run build
-
-# Deploy
-swa deploy ./out --deployment-token <SEU_TOKEN>
-```
-
-### Via GitHub Actions
-
-Crie um workflow em `.github/workflows/azure-swa.yml`:
-
-```yaml
-name: Azure Static Web Apps
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  build_and_deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - run: npm ci
-      - run: npm run build
-
-      - uses: Azure/static-web-apps-deploy@v1
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-          action: upload
-          app_location: out
-          skip_app_build: true
-```
+Projeto `oluizmacedo` no time `mesacode`, com integração Git: pull requests geram previews e a `main` publica em produção. Headers e cache ficam em `vercel.json`.
 
 ### Domínio Customizado
 
-Após o deploy inicial no Azure Static Web Apps:
-
-1. Acesse o recurso no Azure Portal
-2. Vá em **Settings → Custom domains**
-3. Adicione seu domínio (ex: `oluizmacedo.com.br`)
-4. Configure os registros DNS conforme indicado:
-   - **CNAME** para subdomínios (`www.oluizmacedo.com.br`)
-   - **TXT** para domínio raiz (`oluizmacedo.com.br`)
-5. O certificado SSL é provisionado automaticamente
+`oluizmacedo.com.br` e `www` estão no projeto Vercel. O certificado TLS é emitido e renovado pela Vercel.
 
 ## Configurações Importantes
 
