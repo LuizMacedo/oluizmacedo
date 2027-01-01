@@ -125,8 +125,8 @@ const links = [
     external: true,
   },
   {
-    label: "Instagram — @o.pm.intencional",
-    href: "https://instagram.com/o.pm.intencional",
+    label: "Instagram: @oluizmacedo",
+    href: "https://www.instagram.com/oluizmacedo",
     external: true,
   },
 ];

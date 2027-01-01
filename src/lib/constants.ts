@@ -6,7 +6,7 @@ export const siteConfig = {
   url: "https://oluizmacedo.com.br",
   email: "luizmacedo@outlook.com",
   links: {
-    instagram: "https://instagram.com/o.pm.intencional",
+    instagram: "https://www.instagram.com/oluizmacedo",
     linkedin: "https://www.linkedin.com/in/luizfmacedo/",
     tally: {
       waitlist: "https://tally.so/r/GxDg8L",
